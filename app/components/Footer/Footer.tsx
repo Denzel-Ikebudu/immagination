@@ -3,7 +3,7 @@ import Link from "next/link";
 import { trackEvent } from "@/app/lib/track"
 import { whatsappLink } from "@/app/lib/contact"
 
-type phoneNumber = { id: number; number: string };
+type PhoneNumber = { id: number; number: string };
 
 export default function Footer() {
   const navLinks1 = [
