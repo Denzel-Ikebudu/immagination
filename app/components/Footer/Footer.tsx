@@ -1,4 +1,9 @@
+"use client"
 import Link from "next/link";
+import { trackEvent } from "@/app/lib/track"
+import { whatsappLink } from "@/app/lib/contact"
+
+type phoneNumber = { id: number; number: string };
 
 export default function Footer() {
   const navLinks1 = [
@@ -31,12 +36,14 @@ export default function Footer() {
       icon: "bi-tiktok",
     },
   ];
-  const phoneNumber = [
+
+  const phoneNumber: PhoneNumber[] = [
     { id: 1, number: "+234 802 747 2551" },
     { id: 2, number: "+234 915 573 0950" },
     { id: 3, number: "+234 904 125 1750" },
-  ]
+  ];
 
+  const toTel = (n:string): string => n.replace(/\s+/g, "")
   return (
     <>
       <div id="footer-section" className="px-[8%] lg:px-[12%] pb-20 pt-10 mb-0 footer relative bg-black">
@@ -87,14 +94,35 @@ export default function Footer() {
           <div className="footer-content flex-col gap-2">
             <div className="flex flex-col gap-3 cursor pointer ">
               {phoneNumber.map((phone) => (
-                <Link href={`tel:${phone.number}`} key={phone.id} className="text-xl text-(--prim) GolosText">
-                  {phone.number}
-                </Link>
+                <a
+                  key={phone.id}
+                  href={`tel:${toTel(phone.number)}`}
+                  onClick={()=> trackEvent("call_click")}
+                  className="flex items-center gap-3 text-xl text-(--prim) GolosText hover:underline"
+                  >
+                    <i className="bi bi-telephone"></i>
+                    {phone.number}
+                </a>
               ))}
+              {/* the green button */}
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={()=> trackEvent("whatsapp_click", { location: "footer"})}
+                className = "inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-semibold GolosText rounded-lg px-5 py-3 mt-1 transition-all duration-300 hover:brightness-110"
+              >
+                <i className="bi bi-whatsapp text-xl"></i>
+                Chat on WhatsApp
+              </a>
+              <a
+                href="mailto:immaginationbiog@gmail.com?subject=Website%20Enquiry"
+                onClick={()=> trackEvent("email_click")}
+                className="flex items-center gap-3 text-lg text-(--prim) GolosText break-all hover:underline">
+                  <i className="bi bi-envelope"></i>
+                  immaginationbiog@gmail.com
+                </a>
             </div>
-            <h2 className="text-2xl text-(--prim) GolosText">
-              <Link href="mailto:immaginationbiog@gmail.com">immaginationbiog@gmail.com</Link>
-            </h2>
           </div>
         </div>
 
